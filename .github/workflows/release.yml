@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        gotify: ['2.9.1', '3.1.1']
+        gotify: ['2.9.1', '3.1.1', '3.2.0']
         arch: [amd64, arm64, arm-7]
     env:
       PLUGIN: gotify-commander-linux-${{ matrix.arch }}-for-gotify-${{ matrix.gotify }}.so

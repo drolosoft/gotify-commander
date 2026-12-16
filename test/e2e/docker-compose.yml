@@ -1,9 +1,9 @@
 # Smoke test environment: one Gotify server with the plugin mounted.
 # Driven by smoke.sh; the image and the .so come from the environment so the
-# same file serves Gotify 2.9.1 and 3.1.1 on amd64 and arm64.
+# same file serves Gotify 2.9.1, 3.1.1 and 3.2.0 on amd64 and arm64.
 services:
   gotify:
-    image: ${GOTIFY_IMAGE:-gotify/server:3.1.1}
+    image: ${GOTIFY_IMAGE:-gotify/server:3.2.0}
     platform: ${GOTIFY_PLATFORM:-linux/amd64}
     container_name: ${GOTIFY_CONTAINER:-gotify-commander-smoke}
     ports:

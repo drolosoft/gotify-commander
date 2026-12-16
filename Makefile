@@ -9,7 +9,7 @@ ARCH ?= amd64
 
 # The release matrix of build-all. A plugin only loads on the exact server
 # release it was built for, so every release we support gets its own .so.
-GOTIFY_VERSIONS := 2.9.1 3.1.1
+GOTIFY_VERSIONS := 2.9.1 3.1.1 3.2.0
 ARCHES := amd64 arm64 arm-7
 
 BUILD_DIR := build

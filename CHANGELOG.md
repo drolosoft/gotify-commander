@@ -3,6 +3,22 @@
 All notable changes to gotify-commander. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.1] - 2026-12-16
+
+Build for Gotify 3.2.0. The release has files for Gotify 3.2.0, 3.1.1 and
+2.9.1, on amd64, arm64 and armv7. The plugin itself does not change, so if
+you stay on 3.1.1 or 2.9.1 there is nothing to update.
+
+### Added
+
+- Files for Gotify 3.2.0. The 3.1.1 file does not load there, because 3.2.0
+  is built with a newer Go and newer modules.
+
+### Changed
+
+- `go.mod` is pinned to Gotify 3.2.0: Go 1.27.4 and the module versions of
+  that server.
+
 ## [0.5.0] - 2026-11-09
 
 Same build matrix as 0.4.0: Gotify 3.1.1 and 2.9.1, on amd64, arm64 and

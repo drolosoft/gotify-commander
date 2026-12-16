@@ -3,7 +3,7 @@
 <h1 align="center">gotify-commander</h1>
 
 <p align="center">
-  <a href="https://gotify.net"><img src="https://img.shields.io/badge/Gotify-3.1.1%20%7C%202.9.1-blue" alt="Gotify 3.1.1 and 2.9.1"></a>
+  <a href="https://gotify.net"><img src="https://img.shields.io/badge/Gotify-3.2.0%20%7C%203.1.1%20%7C%202.9.1-blue" alt="Gotify 3.2.0, 3.1.1 and 2.9.1"></a>
   <a href="https://github.com/drolosoft/gotify-commander/actions/workflows/ci.yml"><img src="https://github.com/drolosoft/gotify-commander/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
   <a href="https://github.com/drolosoft/gotify-commander/releases"><img src="https://img.shields.io/github/v/release/drolosoft/gotify-commander" alt="GitHub Release"></a>
@@ -63,6 +63,7 @@ A Go plugin loads only when it was built with the same Go version and the same m
 
 | Gotify | amd64 | arm64 | armv7 |
 |--------|-------|-------|-------|
+| 3.2.0 | `gotify-commander-linux-amd64-for-gotify-3.2.0.so` | `gotify-commander-linux-arm64-for-gotify-3.2.0.so` | `gotify-commander-linux-arm-7-for-gotify-3.2.0.so` |
 | 3.1.1 (and 3.0.x) | `gotify-commander-linux-amd64-for-gotify-3.1.1.so` | `gotify-commander-linux-arm64-for-gotify-3.1.1.so` | `gotify-commander-linux-arm-7-for-gotify-3.1.1.so` |
 | 2.9.1 | `gotify-commander-linux-amd64-for-gotify-2.9.1.so` | `gotify-commander-linux-arm64-for-gotify-2.9.1.so` | `gotify-commander-linux-arm-7-for-gotify-2.9.1.so` |
 
@@ -91,17 +92,17 @@ If you run Gotify in Docker, mount the plugin into the container:
 # docker-compose.yml
 services:
   gotify:
-    image: gotify/server:3.1.1          # gotify/server-arm64:3.1.1 on arm64
+    image: gotify/server:3.2.0          # gotify/server-arm64:3.2.0 on arm64
     volumes:
       - ./gotify-data:/app/data
-      - ./gotify-commander-linux-amd64-for-gotify-3.1.1.so:/app/data/plugins/gotify-commander.so:ro
+      - ./gotify-commander-linux-amd64-for-gotify-3.2.0.so:/app/data/plugins/gotify-commander.so:ro
     ports:
       - "2006:80"
 ```
 
 Pin the image tag and pick the `.so` built for that tag. When you upgrade Gotify, download the matching plugin file as well; a mismatch shows up in the Gotify log as a plugin load error.
 
-The same setup is what `test/e2e/smoke.sh` uses to check each release against Gotify 3.1.1 and 2.9.1.
+The same setup is what `test/e2e/smoke.sh` uses to check each release against Gotify 3.2.0, 3.1.1 and 2.9.1.
 
 ---
 
@@ -426,8 +427,8 @@ The plugin has to be built with the same Go version and module versions as the G
 ```bash
 git clone https://github.com/drolosoft/gotify-commander
 cd gotify-commander
-make build-plugin GOTIFY_VERSION=3.1.1 ARCH=amd64    # arm64 and arm-7 work too
-sudo cp build/gotify-commander-linux-amd64-for-gotify-3.1.1.so /opt/gotify/data/plugins/gotify-commander.so
+make build-plugin GOTIFY_VERSION=3.2.0 ARCH=amd64    # arm64 and arm-7 work too
+sudo cp build/gotify-commander-linux-amd64-for-gotify-3.2.0.so /opt/gotify/data/plugins/gotify-commander.so
 sudo systemctl restart gotify
 ```
 
@@ -439,8 +440,8 @@ To work on the control panel you do not need Gotify or Docker. `make preview` se
 make test                           # go test ./...
 make lint                           # go vet
 make pin GOTIFY_VERSION=3.0.0       # pin go.mod to another Gotify release
-make build-all                      # {2.9.1, 3.1.1} x {amd64, arm64, arm-7} into build/
-test/e2e/smoke.sh 3.1.1 build/gotify-commander-linux-amd64-for-gotify-3.1.1.so
+make build-all                      # {2.9.1, 3.1.1, 3.2.0} x {amd64, arm64, arm-7} into build/
+test/e2e/smoke.sh 3.2.0 build/gotify-commander-linux-amd64-for-gotify-3.2.0.so
 ```
 
 The smoke test starts Gotify in Docker with the plugin mounted, sends `ping`, waits for `pong`, checks the panel authentication and restarts the server. A weekly workflow opens an issue when Gotify publishes a new release so the plugin can be rebuilt.

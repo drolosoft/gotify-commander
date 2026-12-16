@@ -12,7 +12,8 @@ had one file, `gotify-commander-linux-amd64.so`, and it loads only in Gotify
 2.6.x. From 0.3.0 on, every release has one file per Gotify version and
 architecture:
 
-- Gotify 3 (3.0.x and 3.1.1): `gotify-commander-linux-<arch>-for-gotify-3.1.1.so`
+- Gotify 3.2.0: `gotify-commander-linux-<arch>-for-gotify-3.2.0.so`
+- Gotify 3.0.x and 3.1.1: `gotify-commander-linux-<arch>-for-gotify-3.1.1.so`
 - Gotify 2.9.1: `gotify-commander-linux-<arch>-for-gotify-2.9.1.so`
 
 `<arch>` is `amd64`, `arm64` or `arm-7`. The table is in the
@@ -25,7 +26,7 @@ other Gotify version needs its own build (see
 2. Replace `gotify-commander-linux-amd64.so` in the plugin directory with the
    new file (usually `/opt/gotify/data/plugins/`, or the `plugins` folder of
    the Docker data volume). In Docker, change the mounted file and pin the
-   image to the same version, for example `gotify/server:3.1.1`.
+   image to the same version, for example `gotify/server:3.2.0`.
 3. Restart Gotify. If the file does not match the server, the Gotify log
    shows a plugin load error.
 
